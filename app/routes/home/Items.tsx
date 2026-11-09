@@ -12,16 +12,13 @@ export default function Items(prop: productType) {
   const increment = userCounterStore((state: any) => state.increment);
   const showCart = userCounterStore((state: any) => state.showCart);
   const addProduct = userCounterStore((state: any) => state.addProduct);
-  const addProducts = userCounterStore((state: any) => state.addProducts);
-  const products = userCounterStore((state: any) => state.products);
   const user = userCounterStore((state: any) => state.user);
 
-  const removeDupliate = [
-    ...new Map(products.map((item: productType) => [item.id, item])).values(),
-  ];
+  // const removeDupliate = [
+  //   ...new Map(products.map((item: productType) => [item.id, item])).values(),
+  // ];
 
   async function updateCart() {
-    console.log(removeDupliate);
     const quantity = 1;
 
     const cartInfo = {
@@ -33,11 +30,10 @@ export default function Items(prop: productType) {
     };
     console.log(user);
     if (user.email) {
-      const result = await api
+      await api
         .post(`addToCart?id=${user.id}`, { ...cartInfo })
         .then((res) => console.log(res.data));
       addProduct(cartInfo);
-      console.log(result);
     } else {
       addProduct(cartInfo);
     }

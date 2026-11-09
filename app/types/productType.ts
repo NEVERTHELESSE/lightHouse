@@ -5,6 +5,7 @@ export type productType = {
   name: string;
   discount: number;
   created_at: string;
+  created: string;
   description: string;
   src: string;
   price: number;

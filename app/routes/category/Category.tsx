@@ -22,7 +22,7 @@ export default function Category() {
     } catch (error) {
       toast("Invalid category id, kindly check your url");
     }
-  }, []);
+  }, [id]);
 
   const { data, isPending, error } = useQuery({
     queryKey: ["bestFor"],
@@ -49,8 +49,13 @@ export default function Category() {
   });
 
   return (
-    <div className="py-30 px-10">
-      {locate !== "" && <h3>{locate}</h3>}
+    <div className="py-30 px-10 w-full">
+      {locate !== "" && (
+        <h3 className="text-3xl text-center capitalize">
+          Top Laptop for{" "}
+          <span className="font-bold text-primary capitalize">{locate}</span>
+        </h3>
+      )}
 
       {error ? (
         "there was an error while loading data"

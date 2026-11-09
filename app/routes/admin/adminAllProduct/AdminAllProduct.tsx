@@ -8,6 +8,8 @@ import { supabase } from "~/lib/subase";
 import type { productType } from "~/types/productType";
 import AdminProductSelection from "../AdminProductSelection";
 import { options } from "~/data/data";
+import Price from "~/components/Price";
+import { Link } from "react-router";
 
 export default function AdminAllProduct() {
   const [active, setActive] = useState("newest product");
@@ -16,7 +18,9 @@ export default function AdminAllProduct() {
   const { data, isPending, error } = useQuery({
     queryKey: [active, size, reFetch],
     queryFn: async () => {
-      const res = await api.get(`newproduct`);
+      const res = await api.get(
+        `allproduct?t=${active != "newest product" ? active : ""}`,
+      );
       return res.data.message;
     },
     placeholderData: keepPreviousData,
@@ -47,7 +51,7 @@ export default function AdminAllProduct() {
     }
     setRefetch((prev) => prev + 1);
     toast(
-      "items is added to draft, it can be recover within 30days, you can also change the date in drafts"
+      "items is added to draft, it can be recover within 30days, you can also change the date in drafts",
     );
   }
   const allOptions = ["newest product", ...options];
@@ -66,17 +70,27 @@ export default function AdminAllProduct() {
             "loading"
           ) : (
             <>
+              <p className="text-gray-500">
+                Click on the image to view more about the product
+              </p>
               {data.map((product: productType) => (
                 <div
                   key={product.id}
-                  className="flex justify-between mb-2 hover:bg-gray-300 cursor-pointer bg-white shadow rounded-2xl overflow-hidden w-full"
+                  className="flex justify-between mb-2 hover:bg-gray-300 cursor-pointer bg-white shadow rounded-2xl overflow-hidden w-[95%]"
                 >
                   <div className="flex items-center">
-                    <img
-                      src={product.src}
-                      alt="image"
-                      className="size-20 border-r  object-cover"
-                    />
+                    <Link
+                      className="size-20"
+                      target="_blank"
+                      rel="noopener"
+                      to={`/product?name=${product.name}?s=${product.id}`}
+                    >
+                      <img
+                        src={product.src}
+                        alt="image"
+                        className="size-full border-r  object-cover"
+                      />
+                    </Link>
                     <div className="p-2">
                       <p className="one">
                         {product.name} (core i7) (8bg ram) (13.7 X 21 inch)
@@ -84,12 +98,12 @@ export default function AdminAllProduct() {
                       <p>
                         Uploaded By:{" "}
                         <span className="font-bold">neverthelesse </span>on{" "}
-                        <span>({date(product.created_at)})</span>
+                        <span>({date(product.created)})</span>
                       </p>
                     </div>
                   </div>
                   <div className="p-4 flex flex-col  items-end">
-                    <span className="font-bold">N 234,000</span>
+                    <Price productPrice={product.price} />
                     <div className="flex w-30  mt-2">
                       <button>
                         <FaPen />

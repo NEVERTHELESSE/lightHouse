@@ -25,7 +25,7 @@ export default function Product() {
     } catch (error) {
       setError("Invalid user string");
     }
-  }, []);
+  }, [id]);
 
   const { data, isPending } = useQuery({
     queryKey: [locate],

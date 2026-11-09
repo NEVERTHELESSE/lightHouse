@@ -15,7 +15,6 @@ export default function AdminOrders() {
     queryKey: ["allorder"],
     queryFn: async () => {
       const result = await api.get("allorder");
-      console.log(result);
       return result.data.message;
     },
   });

@@ -18,9 +18,11 @@ export async function loader({ request }: LoaderFunctionArgs) {
     const { data, error } = await supabase
       .from("products")
       .select(
-        "id, price, name, width , ram,name, isSSD, height, discount, storage, rate, files"
+        "id, price, name, width , ram,name, isSSD, height, discount, storage, rate, files",
       )
-      .eq("category", category);
+      .eq("category", category)
+      .order("created_at", { ascending: false });
+
     console.log(`query time ${(performance.now() - start).toFixed(0)}ms`);
     // .select("id,title, width, height,files, size,drive,rate, price,src");
     // .eq("category", category);

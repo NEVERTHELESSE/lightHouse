@@ -8,6 +8,7 @@ import { calculateTotal } from "~/functions/calculateTotal";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "~/api/api";
 import Price from "~/components/Price";
+import { supabase } from "~/lib/subase";
 
 export default function ShowCart() {
   const hideCart = userCounterStore((state: any) => state.hideCart);
@@ -15,8 +16,9 @@ export default function ShowCart() {
   const products = userCounterStore((state: any) => state.products);
   const user = userCounterStore((state: any) => state.user);
   const [totalAmount, setTotalAmount] = useState(0);
+  const [update, setUpdate] = useState("allCarts");
   const { data, error, isPending } = useQuery({
-    queryKey: ["allcarts"],
+    queryKey: [update],
     queryFn: async () => {
       const result = await api.post("loadcart", { id: user.id });
       setTotalAmount(calculateTotal(result.data.message.carts));
@@ -26,9 +28,14 @@ export default function ShowCart() {
 
   async function removeProduct(id: number) {
     const removed = data.filter((r: any) => r.id !== id);
-    const result = await api
-      .post(`addToCart?id=${user.id}`, { removed })
-      .then((res) => console.log(res.data));
+    console.log(removed);
+    const result = await supabase
+      .from("users")
+      .update({ carts: removed })
+      .eq("id", user.id)
+      .select("*");
+    setUpdate("all");
+    console.log(result);
   }
 
   return (
@@ -49,11 +56,11 @@ export default function ShowCart() {
             <div className="flex items-center p-6 justify-between shadow">
               <div>
                 <h1 className="text-2xl font-bold">Shopping Cart</h1>
-                <p>
-                  Items in Cart{" "}
-                  <span className="font-bold text-2xl">{products.length}</span>{" "}
-                  Products
-                </p>
+                {!isPending && data !== 0 && (
+                  <span className="font-bold text-2xl">
+                    {data.length} Items in Cart
+                  </span>
+                )}
               </div>
               <button
                 className="hover:bg-red-500 duration-200 rounded-full p-2"

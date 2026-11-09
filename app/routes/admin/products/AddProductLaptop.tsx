@@ -17,9 +17,9 @@ export default function AddProductLaptop({
   const [productInfo, setProductInfo] = useState(defaultProduct);
   const [addedImage, setAddedImage] = useState([]);
   const [addedFile, setAddedFile] = useState([]);
-
+  const bestFor = ["business", "gaming", "student", "design", "creator"];
   // const [pendingProduct, setPendingProduct] = useState<productType[]>([]);
-
+  const [bestForSelected, setBestForSelected] = useState([""]);
   async function addsProduct(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     await addProduct(addedFile, pendingProduct, setPendingProduct);
@@ -180,6 +180,35 @@ export default function AddProductLaptop({
               Face ID
             </label>
           </div>
+          <div>
+            <p className="my-3">
+              Click to select what the laptop is best for (optional)
+            </p>
+            {bestFor.map((b) => (
+              <button
+                key={b}
+                onClick={() => setBestForSelected((prev) => [...prev, b])}
+                className="p-2 bg-white mx-3 rounded-2xl capitalize shadow "
+              >
+                {b}
+              </button>
+            ))}
+            <div>
+              {bestForSelected.length !== 0 && (
+                <>
+                  <p>Selected</p>
+                  {bestForSelected.map((b) => (
+                    <button
+                      key={b}
+                      className="p-2 bg-white mx-3 rounded-2xl capitalize shadow "
+                    >
+                      {b}
+                    </button>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>
         </div>
         <div>
           <ImageUpload
@@ -197,7 +226,8 @@ export default function AddProductLaptop({
                 setProductInfo,
                 setAddedImage,
                 setAddedFile,
-                "laptop"
+                "laptop",
+                bestForSelected,
               )
             }
             className="bg-primary cursor-pointer w-max rounded-2xl py-3 px-8 text-white"

@@ -24,7 +24,7 @@ export default function Revenue() {
           <option
             value="thisMonth"
             key={month}
-            className="capitalize px-6 py-4"
+            className="capitalize px-6 py-4 text-2xl shadow rounded-lg "
           >
             {month}
           </option>

@@ -1,9 +1,11 @@
 import converter from "number-to-words";
 import { calculateTotal } from "~/functions/calculateTotal";
 import userCounterStore from "~/stores/userCart";
-
-export default function CartItems() {
-  const products = userCounterStore((state: any) => state.products);
+import type { productType } from "~/types/productType";
+interface propT {
+  products: productType[];
+}
+export default function CartItems({ products }: propT) {
   const totalAmount = calculateTotal(products);
   return (
     <div className="rounded-2xl border border-gray-200 shadow  w-125 h-155 ml-10">
@@ -12,7 +14,7 @@ export default function CartItems() {
           <h3 className="text-2xl p-6 font-bold border-b border-b-soft">
             Order Summary (4 items)
           </h3>
-          {products.map((product) => (
+          {products.map((product: productType) => (
             <div
               key={product.id}
               className="p-6 mb-2 flex justify-between items-center border-b border-soft"

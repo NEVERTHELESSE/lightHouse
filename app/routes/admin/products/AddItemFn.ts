@@ -9,11 +9,12 @@ export function addItem(
   setProductInfo: any,
   setAddedImage: any,
   setAddedFile: any,
-  category: string
+  category: string,
+  bestFor: string[],
 ) {
   if (addedFile.length == 0) {
     toast.warning(
-      "image uploader is still loading.., kindly wait for a few seconds"
+      "image uploader is still loading.., kindly wait for a few seconds",
     );
     return;
   }
@@ -25,6 +26,7 @@ export function addItem(
       files: addedFile,
       folder: `${date.getDate()}-${date.getMonth()}-${date.getFullYear()}`,
       category,
+      bestFor,
     },
   ]);
   console.log(pendingProduct);
