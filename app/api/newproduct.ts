@@ -1,11 +1,8 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { supabase } from "~/lib/subase";
+import { products } from "~/data/products";
 
 export async function loader({ request }: LoaderFunctionArgs) {
-  const { data, error } = await supabase
-    .from("products")
-    .select("*")
-    .order("created_at", { ascending: false });
+  const data = products;
   if (data?.length !== 0) {
     const products = data?.map((product) => ({
       id: product.id,

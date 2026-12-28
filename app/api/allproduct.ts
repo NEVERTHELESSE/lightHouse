@@ -1,20 +1,17 @@
 import type { LoaderFunctionArgs } from "react-router";
+import { products } from "~/data/products";
 import { supabase } from "~/lib/subase";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   let category = url.searchParams.get("t");
   if (!category || category == "") {
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .order("created_at", { ascending: false });
-    if (error) {
-      console.log(error);
-      return Response.json({
-        message: "error",
-      });
-    }
+    const data = products;
+    // const { data, error } = await supabase
+    //   .from("products")
+    //   .select("*")
+    //   .order("created_at", { ascending: false });
+
     if (data?.length !== 0) {
       const products = data?.map((product) => ({
         id: product.id,
@@ -39,17 +36,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
       });
     }
   }
-  const { data, error } = await supabase
-    .from("products")
-    .select("*")
-    .eq("category", category)
-    .order("created_at", { ascending: false });
-  if (error) {
-    console.log(error);
-    return Response.json({
-      message: "error",
-    });
-  }
+  const data = products;
   if (data?.length !== 0) {
     const products = data?.map((product) => ({
       id: product.id,

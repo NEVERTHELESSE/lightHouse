@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "~/lib/subase";
 import ProductLoading from "~/loading/ProductLoading";
 import type { productType } from "~/types/productType";
+import { products } from "~/data/products";
 const MoreProduct = lazy(() => import("./MoreProduct"));
 const Similar = lazy(() => import("./Similar"));
 export default function Product() {
@@ -30,13 +31,10 @@ export default function Product() {
   const { data, isPending } = useQuery({
     queryKey: [locate],
     queryFn: async () => {
-      const result = await supabase
-        .from("products")
-        .select("*")
-        .eq("id", locate);
-      result.data && setImageUrl(result.data[0].files[0]);
-      result.data && setError("");
-      return result.data && result.data[0];
+      const result = products.filter((r) => r.id == locate);
+      result && setImageUrl(result[0].files[0]);
+      result && setError("");
+      return result && result[0];
     },
   });
 

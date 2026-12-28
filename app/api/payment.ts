@@ -33,8 +33,7 @@ export async function action({ request }: ActionFunctionArgs) {
       }
       const orderId = `ORD-${crypto.randomUUID()}`;
       const { data, error } = await supabase
-        .from("orders")
-        .insert({ userInfo, orderInfo, orderId });
+        .from("orders") 
       if (error) {
         console.log(error);
         return Response.json({
