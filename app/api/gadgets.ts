@@ -1,5 +1,4 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { products } from "~/data/products";
 import { supabase } from "~/lib/subase";
 
 export async function loader({ request }: LoaderFunctionArgs) {
@@ -15,7 +14,16 @@ export async function loader({ request }: LoaderFunctionArgs) {
     pageSize = 8;
   }
   if (category) {
-    const data = products.filter((cat) => cat.category == category);
+    const start = performance.now();
+    const { data, error } = await supabase
+      .from("products")
+      .select(
+        "id, price, name, width , ram,name, isSSD, height, discount, storage, rate, files",
+      )
+      .eq("category", category)
+      .order("created_at", { ascending: false });
+
+    console.log(`query time ${(performance.now() - start).toFixed(0)}ms`);
     // .select("id,title, width, height,files, size,drive,rate, price,src");
     // .eq("category", category);
     //   .range((page - 1) * pageSize, page * pageSize - 1)
